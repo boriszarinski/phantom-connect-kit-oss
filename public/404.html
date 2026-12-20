@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting</title>
+    <script>
+      // Static hosts without SPA fallback (GitHub Pages, S3) answer /phantom-callback with this file.
+      // Keep the path and query (they carry Phantom's encrypted reply), go to the root, and let
+      // src/app/main.tsx restore the URL with history.replaceState before the app reads it.
+      try {
+        sessionStorage.setItem('pck-spa-redirect', location.pathname + location.search)
+      } catch (e) {}
+      location.replace('/')
+    </script>
+  </head>
+  <body></body>
+</html>

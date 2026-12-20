@@ -1,0 +1,12 @@
+.localnet/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*
+!.env.example
+*.log
+.vite/
+.DS_Store
+
+.context/

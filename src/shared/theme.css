@@ -1,0 +1,103 @@
+/* EMBER ON INK: one design family, each app overrides only --spot. phantom-connect-kit spot: lilac. */
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0b0a09;
+  --color-ink-2: #121110;
+  --color-ink-3: #1a1816;
+  --color-bone: #f4f1ea;
+  --color-ash: #8c857a;
+  --color-ember: #ff6a1f;
+  --color-ember-hot: #ffb067;
+  --color-ember-deep: #7a1f00;
+  --color-ok: #7bd88f;
+  --color-bad: #ff4d4d;
+  --color-spot: var(--spot);
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --radius-card: 14px;
+  --radius-input: 10px;
+}
+
+:root {
+  --ink: #0b0a09;
+  --ink-2: #121110;
+  --ink-3: #1a1816;
+  --line: rgba(244, 241, 234, 0.08);
+  --bone: #f4f1ea;
+  --ash: #8c857a;
+  --ember: #ff6a1f;
+  --ember-hot: #ffb067;
+  --ember-deep: #7a1f00;
+  --ok: #7bd88f;
+  --bad: #ff4d4d;
+  --spot: #9aa5ff;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page grain at 4% opacity, no external asset. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ash);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--spot);
+  outline-offset: 2px;
+}
+
+@keyframes pck-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--spot) 55%, transparent); }
+  100% { box-shadow: 0 0 0 18px color-mix(in srgb, var(--spot) 0%, transparent); }
+}
+
+.pulse-ring {
+  border-radius: 9999px;
+  animation: pck-pulse 1.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring { animation: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--spot) 40%, transparent); }
+  * { scroll-behavior: auto !important; }
+}
+
+/* ConnectSheet motion: centered fade on desktop, slide-up bottom sheet on phones. */
+@keyframes pck-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pck-pop { from { opacity: 0; transform: translate(-50%, -48%) scale(0.98) } to { opacity: 1; transform: translate(-50%, -50%) scale(1) } }
+@keyframes pck-sheet { from { transform: translateY(100%) } to { transform: translateY(0) } }
+.pck-overlay { animation: pck-fade 160ms ease-out; }
+.pck-dialog { animation: pck-pop 200ms ease-out; }
+@media (max-width: 639px) { .pck-dialog { animation: pck-sheet 260ms cubic-bezier(0.2, 0.9, 0.3, 1); } }
+@media (prefers-reduced-motion: reduce) { .pck-overlay, .pck-dialog { animation: none; } }
